@@ -1,0 +1,60 @@
+# Toggles input_boolean.postmodus via Telegram commands and confirms the state.
+#   /postmode_on   enable
+#   /postmode_off  disable
+#   /postmode      show status
+#
+# Replace <TELEGRAM_CONFIG_ENTRY_ID> before use.
+alias: Telegram: toggle post mode
+description: Switches post mode via Telegram command and confirms the status.
+mode: queued
+max: 5
+triggers:
+  - trigger: event
+    event_type: telegram_command
+    event_data:
+      command: /postmode_on
+    id: "on"
+  - trigger: event
+    event_type: telegram_command
+    event_data:
+      command: /postmode_off
+    id: "off"
+  - trigger: event
+    event_type: telegram_command
+    event_data:
+      command: /postmode
+    id: status
+conditions: []
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: "on"
+        sequence:
+          - action: input_boolean.turn_on
+            target:
+              entity_id: input_boolean.postmodus
+          - variables:
+              msg: "📦 Post mode ON. The main door is opened automatically 3 s after ringing. Use /postmode_off to disable."
+      - conditions:
+          - condition: trigger
+            id: "off"
+        sequence:
+          - action: input_boolean.turn_off
+            target:
+              entity_id: input_boolean.postmodus
+          - variables:
+              msg: "🔒 Post mode OFF. Normal doorbell notification with an open-door button."
+      - conditions:
+          - condition: trigger
+            id: status
+        sequence:
+          - variables:
+              msg: "Post mode is currently {{ 'ON 📦' if is_state('input_boolean.postmodus','on') else 'OFF 🔒' }}."
+  - action: telegram_bot.send_message
+    continue_on_error: true
+    data:
+      chat_id: "{{ trigger.event.data.chat_id }}"
+      config_entry_id: <TELEGRAM_CONFIG_ENTRY_ID>
+      message: "{{ msg }}"
+      parse_mode: plain_text

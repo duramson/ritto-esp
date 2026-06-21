@@ -1,0 +1,42 @@
+# Opens the main door via per-person webhooks. Each person gets their own
+# unguessable webhook id, which can be wired into an iOS Shortcut or an
+# Android automation (e.g. an HTTP Request action triggered by a home-screen
+# icon, NFC tag, or geofence).
+#
+# Generate a random id per person and replace the placeholders below.
+# local_only: false is required so the webhook works from outside the LAN
+# (only do this behind HTTPS / a reverse proxy).
+#
+# Replace before use:
+#   <WEBHOOK_ID_PERSON_A> ...   random webhook ids
+#   <TELEGRAM_CHAT_ID>          chat to notify on use
+alias: Main door: access via webhook
+description: Allows access through individual webhooks.
+mode: parallel
+max: 10
+triggers:
+  - trigger: webhook
+    webhook_id: <WEBHOOK_ID_PERSON_A>
+    id: Person A
+    allowed_methods: [POST, PUT, GET]
+    local_only: false
+  - trigger: webhook
+    webhook_id: <WEBHOOK_ID_PERSON_B>
+    id: Person B
+    allowed_methods: [POST, PUT, GET]
+    local_only: false
+  - trigger: webhook
+    webhook_id: <WEBHOOK_ID_PERSON_C>
+    id: Person C
+    allowed_methods: [POST, PUT, GET]
+    local_only: false
+conditions: []
+actions:
+  - action: button.press
+    target:
+      entity_id: button.ritto_intercom_open_door
+  - action: telegram_bot.send_message
+    data:
+      chat_id: <TELEGRAM_CHAT_ID>
+      message: "🔑 The main door was opened via webhook by {{ trigger.id }}."
+      parse_mode: plain_text

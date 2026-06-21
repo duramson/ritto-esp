@@ -1,0 +1,84 @@
+# Sends a Telegram message when either bell rings.
+#
+# - Apartment bell: simple notification.
+# - Main door: notification with an inline "open door" button.
+# - Post mode (input_boolean.postmodus on): the main door is opened
+#   automatically 3 s after ringing, locally and independent of Telegram.
+#
+# Parallel mode plus a retry loop make it robust against Telegram timeouts:
+# the message is resent (max 3 attempts) until a message_id is returned.
+#
+# Replace the placeholders before use:
+#   <TELEGRAM_CONFIG_ENTRY_ID>  Telegram bot config entry id
+#   <TELEGRAM_CHAT_ID>          target chat id
+alias: Doorbell notification (Telegram)
+description: Uses the pre-processed signals from the ESP32.
+mode: parallel
+max: 5
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.ritto_intercom_doorbell_apartment
+    to: "on"
+    id: apartment
+  - trigger: state
+    entity_id: binary_sensor.ritto_intercom_doorbell_main
+    to: "on"
+    id: main
+conditions: []
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: apartment
+        sequence:
+          - variables:
+              telegram_msg: "🚪 Someone rang the apartment door!"
+              telegram_keyboard: null
+      - conditions:
+          - condition: trigger
+            id: main
+          - condition: state
+            entity_id: input_boolean.postmodus
+            state: "on"
+        sequence:
+          - alias: Post mode: wait 3 s, then open the main door locally
+            delay: "00:00:03"
+          - action: button.press
+            target:
+              entity_id: button.ritto_intercom_open_door
+          - variables:
+              telegram_msg: "📦 Post mode: main door rang and was opened automatically after 3 s ✅"
+              telegram_keyboard: null
+      - conditions:
+          - condition: trigger
+            id: main
+        sequence:
+          - variables:
+              telegram_msg: "🔔 Someone rang the main door!"
+              telegram_keyboard:
+                - "🔑 Open door:/open_door"
+  - alias: Retry loop: max 3 attempts, stop on success
+    repeat:
+      sequence:
+        - alias: Send Telegram (continue_on_error swallows timeouts)
+          continue_on_error: true
+          action: telegram_bot.send_message
+          response_variable: tg_response
+          data:
+            config_entry_id: <TELEGRAM_CONFIG_ENTRY_ID>
+            chat_id: <TELEGRAM_CHAT_ID>
+            message: "{{ telegram_msg }}"
+            inline_keyboard: "{{ telegram_keyboard if telegram_keyboard else [] }}"
+            parse_mode: plain_text
+        - if:
+            - condition: template
+              value_template: "{{ tg_response is not defined or tg_response.get('chats', [{}])[0].get('message_id') is none }}"
+          then:
+            - delay: "00:00:02"
+      until:
+        - condition: or
+          conditions:
+            - condition: template
+              value_template: "{{ repeat.index >= 3 }}"
+            - condition: template
+              value_template: "{{ tg_response is defined and tg_response.get('chats', [{}])[0].get('message_id') is not none }}"

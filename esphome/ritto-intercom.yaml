@@ -1,0 +1,134 @@
+esphome:
+  name: ritto-intercom
+  friendly_name: "Ritto Intercom"
+  on_boot:
+    # Switch the XIAO ESP32-C6 to its external antenna.
+    # Remove this block when using the internal antenna.
+    priority: 800
+    then:
+      - output.turn_off: rf_switch_ctrl
+      - delay: 100ms
+      - output.turn_on: ext_antenna_sel
+
+# RF switch pins for the external antenna.
+# https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/
+output:
+  - platform: gpio
+    pin: 3
+    id: rf_switch_ctrl
+  - platform: gpio
+    pin: 14
+    id: ext_antenna_sel
+
+esp32:
+  board: seeed_xiao_esp32c6
+  variant: esp32c6
+
+logger:
+api:
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+globals:
+  # Suppresses the main-door event while the apartment bell is ringing.
+  # The Ritto bus fires the main-door signal shortly after the apartment
+  # bell, so we gate it to avoid a false "main door" trigger.
+  - id: block_main_door_signal
+    type: bool
+    initial_value: 'false'
+
+binary_sensor:
+  # Raw bus signals, internal only. They drive the logic below and are
+  # never exposed to Home Assistant.
+
+  # Apartment bell (ETAGE, terminal -> D9).
+  - platform: gpio
+    pin:
+      number: D9
+      mode:
+        input: true
+        pullup: true  # pin is pulled high when released
+    id: apartment_raw
+    internal: true
+    filters:
+      - delayed_on: 50ms
+    on_press:
+      # Block the main-door signal that the bus fires right after.
+      - globals.set:
+          id: block_main_door_signal
+          value: 'true'
+      - binary_sensor.template.publish:
+          id: doorbell_apartment
+          state: ON
+      # Hold long enough for the Ritto tone to finish.
+      - delay: 4s
+      - binary_sensor.template.publish:
+          id: doorbell_apartment
+          state: OFF
+      - globals.set:
+          id: block_main_door_signal
+          value: 'false'
+
+  # Main-door bell (KLINGEL, terminal -> D10).
+  - platform: gpio
+    pin:
+      number: D10
+      mode:
+        input: true
+        pullup: true
+      inverted: true  # signal is pulled to GND on ring
+    id: main_door_raw
+    internal: true
+    filters:
+      - delayed_on: 100ms
+    on_press:
+      - if:
+          condition:
+            # Only fire when the apartment bell is not blocking.
+            lambda: 'return !id(block_main_door_signal);'
+          then:
+            - binary_sensor.template.publish:
+                id: doorbell_main
+                state: ON
+            - delay: 4s
+            - binary_sensor.template.publish:
+                id: doorbell_main
+                state: OFF
+
+  # Sensors exposed to Home Assistant.
+  - platform: template
+    name: "Doorbell Apartment"
+    id: doorbell_apartment
+    icon: "mdi:door"
+
+  - platform: template
+    name: "Doorbell Main"
+    id: doorbell_main
+    icon: "mdi:doorbell"
+
+switch:
+  # Door opener relay (TÜR, D8 -> output optocoupler). Internal: driven
+  # only by the button below, never toggled directly from HA.
+  - platform: gpio
+    pin: D8
+    id: door_opener_relay
+    internal: true
+    restore_mode: ALWAYS_OFF
+
+button:
+  - platform: template
+    name: "Open Door"
+    id: btn_door_open
+    icon: "mdi:door-open"
+    on_press:
+      - if:
+          condition:
+            switch.is_off: door_opener_relay
+          then:
+            - switch.turn_on: door_opener_relay
+            - delay: 500ms
+            - switch.turn_off: door_opener_relay
