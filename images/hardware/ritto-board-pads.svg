@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 970" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>Ritto 7630 handset board: where the six solder pads are</title>
+
+  <rect x="0" y="0" width="1200" height="970" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+
+  <!-- board outline, component side, with the cut-out at the bottom edge -->
+  <path d="M146,150 H1049 Q1055,150 1055,156 V789 Q1055,795 1049,795 H677 V675 H540 V795 H146 Q140,795 140,789 V156 Q140,150 146,150 Z" fill="#2e7d4f" stroke="#1f5e3a" stroke-width="2"/>
+
+  <!-- landmarks, only for orientation -->
+  <g fill="#ffffff">
+    <circle cx="950" cy="192" r="12"/>
+    <circle cx="1022" cy="192" r="12"/>
+    <circle cx="214" cy="702" r="11"/>
+    <circle cx="254" cy="750" r="11"/>
+  </g>
+  <rect x="160" y="292" width="240" height="14" rx="7" fill="#c9d1d9" stroke="#8c959f"/>
+  <circle cx="460" cy="400" r="36" fill="#d0d7de" stroke="#6e7781" stroke-width="2"/>
+  <circle cx="968" cy="302" r="32" fill="#d0d7de" stroke="#6e7781" stroke-width="2"/>
+  <rect x="535" y="502" width="145" height="172" rx="4" fill="#24292f"/>
+  <rect x="712" y="292" width="88" height="134" rx="3" fill="#24292f"/>
+  <g stroke="#c9d1d9" stroke-width="3">
+    <path d="M702,306 H712 M702,324 H712 M702,342 H712 M702,360 H712 M702,378 H712 M702,396 H712 M702,414 H712"/>
+    <path d="M800,306 H810 M800,324 H810 M800,342 H810 M800,360 H810 M800,378 H810 M800,396 H810 M800,414 H810"/>
+  </g>
+  <g fill="#b1bac4" stroke="#6e7781" stroke-width="1.5">
+    <rect x="382" y="487" width="72" height="68" rx="6"/>
+    <rect x="950" y="515" width="78" height="72" rx="6"/>
+    <rect x="950" y="684" width="78" height="72" rx="6"/>
+  </g>
+  <g fill="#6e5a4e">
+    <circle cx="418" cy="521" r="18"/>
+    <circle cx="989" cy="551" r="19"/>
+    <circle cx="989" cy="720" r="19"/>
+  </g>
+  <g fill="#d4a72c">
+    <circle cx="975" cy="452" r="6"/>
+    <circle cx="1005" cy="452" r="6"/>
+  </g>
+  <g fill="#d2f0dc" font-size="13">
+    <text x="280" y="327" text-anchor="middle">reed contact (hook switch)</text>
+    <text x="418" y="578" text-anchor="middle">Einstellen</text>
+    <text x="940" y="556" text-anchor="end">Laut.</text>
+    <text x="940" y="725" text-anchor="end">TÖ</text>
+    <text x="975" y="478" text-anchor="middle" font-size="11">X1</text>
+    <text x="1005" y="478" text-anchor="middle" font-size="11">X2</text>
+    <text x="607" y="198" font-size="14">HW:16</text>
+    <text x="607" y="218" font-size="14">7630.0.006.16</text>
+    <text x="360" y="706" text-anchor="middle">TwinBus</text>
+    <text x="360" y="725" text-anchor="middle">Wohntelefon</text>
+    <text x="360" y="744" text-anchor="middle">7630/x0</text>
+  </g>
+
+  <!-- the four-pole bus plug at the top left -->
+  <rect x="232" y="112" width="155" height="112" rx="4" fill="#3fb950" stroke="#238636" stroke-width="2"/>
+  <g fill="#1a4d2b">
+    <rect x="240" y="122" width="22" height="26" rx="2"/>
+    <rect x="279" y="122" width="22" height="26" rx="2"/>
+    <rect x="318" y="122" width="22" height="26" rx="2"/>
+    <rect x="357" y="122" width="22" height="26" rx="2"/>
+  </g>
+  <g fill="#0d3a1c" font-size="13" font-weight="600" text-anchor="middle">
+    <text x="251" y="170">a</text>
+    <text x="290" y="170">b</text>
+    <text x="329" y="170">ED</text>
+    <text x="368" y="170">ED</text>
+    <text x="309.5" y="207" font-size="14" letter-spacing="1">RITTO</text>
+  </g>
+
+  <!-- top pad group: 1, 2, 3 -->
+  <g stroke="#24292f" stroke-width="1.5">
+    <rect x="437" y="158" width="18" height="56" fill="#ffd33d"/>
+    <rect x="465" y="158" width="18" height="56" fill="#ffd33d"/>
+    <rect x="493" y="158" width="18" height="56" fill="#ff8182"/>
+  </g>
+  <g fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">
+    <text x="446" y="233">1</text>
+    <text x="474" y="233">2</text>
+    <text x="502" y="233">3</text>
+  </g>
+
+  <!-- bottom pad group: seven pads, 4 / light / 5 / 6 / three unknown -->
+  <g stroke="#24292f" stroke-width="1.5">
+    <rect x="695" y="738" width="18" height="52" fill="#ffd33d"/>
+    <rect x="723.5" y="738" width="18" height="52" fill="#c9d1d9"/>
+    <rect x="752" y="738" width="18" height="52" fill="#ffd33d"/>
+    <rect x="781" y="738" width="18" height="52" fill="#c9d1d9"/>
+    <rect x="810" y="738" width="18" height="52" fill="#c9d1d9"/>
+    <rect x="838.5" y="738" width="18" height="52" fill="#c9d1d9"/>
+    <rect x="867" y="738" width="18" height="52" fill="#c9d1d9"/>
+  </g>
+  <g fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">
+    <text x="704" y="730">4</text>
+    <text x="761" y="730">5</text>
+    <text x="790" y="730">6</text>
+  </g>
+
+  <!-- leaders -->
+  <g fill="none" stroke="#24292f" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M309.5,112 V94"/>
+    <path d="M446,158 V68 H552"/>
+    <path d="M474,158 V98 H552"/>
+    <path d="M502,158 V128 H552"/>
+    <path d="M704,790 V826 H692"/>
+    <path d="M732.5,790 V852 H692"/>
+    <path d="M761,790 V878 H692"/>
+    <path d="M790,790 V904 H692"/>
+    <path d="M812,798 V806 H884 V798"/>
+  </g>
+
+  <!-- number badges -->
+  <g fill="#24292f">
+    <circle cx="566" cy="68" r="12"/>
+    <circle cx="566" cy="98" r="12"/>
+    <circle cx="678" cy="826" r="12"/>
+    <circle cx="678" cy="878" r="12"/>
+    <circle cx="678" cy="904" r="12"/>
+  </g>
+  <circle cx="566" cy="128" r="12" fill="#cf222e"/>
+  <g fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">
+    <text x="566" y="73">1</text>
+    <text x="566" y="103">2</text>
+    <text x="566" y="133">3</text>
+    <text x="678" y="831">4</text>
+    <text x="678" y="883">5</text>
+    <text x="678" y="909">6</text>
+  </g>
+
+  <!-- labels, top group -->
+  <g font-size="14.5" fill="#24292f">
+    <text x="588" y="73"><tspan font-weight="600">GND</tspan></text>
+    <text x="588" y="103"><tspan font-weight="600">KLINGEL</tspan>  about 5 V while any bell rings</text>
+    <text x="588" y="133" fill="#cf222e"><tspan font-weight="600">+24 V</tspan>  bus voltage. Not used: keep wire and solder away from it.</text>
+  </g>
+
+  <!-- labels, plug -->
+  <g font-size="13.5" fill="#24292f">
+    <text x="100" y="62" font-weight="600">Bus plug, stays as it is</text>
+    <text x="100" y="82">a, b: TwinBus · ED, ED: apartment bell button</text>
+  </g>
+
+  <!-- labels, bottom group -->
+  <g font-size="14.5" fill="#24292f" text-anchor="end">
+    <text x="658" y="831"><tspan font-weight="600">ETAGE</tspan>  5 V idle, 0 V while the apartment bell is pressed</text>
+    <text x="684" y="857" fill="#57606a">light button, not used here</text>
+    <text x="658" y="883"><tspan font-weight="600">Door opener</tspan>  pull to GND to buzz the street door</text>
+    <text x="658" y="909"><tspan font-weight="600">GND</tspan>  same net as pad 1</text>
+  </g>
+  <text x="848" y="826" text-anchor="middle" font-size="13" fill="#57606a">not identified</text>
+
+  <!-- legend -->
+  <g stroke="#24292f" stroke-width="1.5">
+    <rect x="944" y="846" width="14" height="22" fill="#ffd33d"/>
+    <rect x="944" y="876" width="14" height="22" fill="#c9d1d9"/>
+    <rect x="944" y="906" width="14" height="22" fill="#ff8182"/>
+  </g>
+  <g font-size="13.5" fill="#24292f">
+    <text x="968" y="862">soldered in this build</text>
+    <text x="968" y="892">left alone</text>
+    <text x="968" y="922">+24 V, do not touch</text>
+  </g>
+
+  <!-- caption -->
+  <line x1="30" y1="938" x2="1170" y2="938" stroke="#d0d7de"/>
+  <text x="600" y="958" text-anchor="middle" font-size="13" fill="#57606a">Component side, as the board hangs in the wall bracket. The numbers are not printed on the board. Simplified drawing, not to scale.</text>
+</svg>

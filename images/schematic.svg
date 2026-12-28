@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 730" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title>Schematic: three optocouplers between the Ritto 7630 pads and a XIAO ESP32-C6</title>
+  <defs>
+    <marker id="light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a6700"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="730" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+
+  <!-- side headings and isolation barrier -->
+  <text x="14" y="40" font-size="13" font-weight="600" letter-spacing="1" fill="#57606a">INTERCOM SIDE</text>
+  <text x="1180" y="40" text-anchor="end" font-size="13" font-weight="600" letter-spacing="1" fill="#57606a">ESP SIDE</text>
+  <text x="600" y="40" text-anchor="middle" font-size="13" font-weight="600" fill="#57606a">isolation barrier</text>
+  <line x1="600" y1="52" x2="600" y2="650" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="7 6"/>
+
+  <!-- Ritto pads -->
+  <rect x="14" y="70" width="236" height="570" rx="8" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+  <text x="132" y="97" text-anchor="middle" font-size="16" font-weight="600" fill="#24292f">Ritto 7630</text>
+  <text x="132" y="115" text-anchor="middle" font-size="12" fill="#57606a">solder pads on the handset board</text>
+  <g fill="#d4a72c" stroke="#7d4e00" stroke-width="1">
+    <rect x="243" y="144" width="13" height="12"/>
+    <rect x="243" y="304" width="13" height="12"/>
+    <rect x="243" y="464" width="13" height="12"/>
+    <rect x="243" y="584" width="13" height="12"/>
+  </g>
+  <g text-anchor="end" fill="#24292f">
+    <text x="234" y="155" font-size="15" font-weight="600">2  KLINGEL</text>
+    <text x="234" y="173" font-size="11.5" fill="#57606a">about 5 V while any bell rings</text>
+    <text x="234" y="315" font-size="15" font-weight="600">4  ETAGE</text>
+    <text x="234" y="333" font-size="11.5" fill="#57606a">5 V idle, 0 V on an apartment ring</text>
+    <text x="234" y="475" font-size="15" font-weight="600">5  Door opener</text>
+    <text x="234" y="493" font-size="11.5" fill="#57606a">opens while pulled to GND</text>
+    <text x="234" y="595" font-size="15" font-weight="600">1 (or 6)  GND</text>
+  </g>
+
+  <!-- XIAO pins -->
+  <rect x="950" y="70" width="230" height="570" rx="8" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+  <text x="1065" y="97" text-anchor="middle" font-size="16" font-weight="600" fill="#24292f">Seeed XIAO ESP32-C6</text>
+  <text x="1065" y="115" text-anchor="middle" font-size="12" fill="#57606a">powered over USB-C</text>
+  <g fill="#d4a72c" stroke="#7d4e00" stroke-width="1">
+    <rect x="944" y="144" width="13" height="12"/>
+    <rect x="944" y="304" width="13" height="12"/>
+    <rect x="944" y="464" width="13" height="12"/>
+    <rect x="944" y="584" width="13" height="12"/>
+  </g>
+  <g fill="#24292f">
+    <text x="966" y="155" font-size="15" font-weight="600">D10  (GPIO18)</text>
+    <text x="966" y="173" font-size="11.5" fill="#57606a">input, pull-up, inverted</text>
+    <text x="966" y="315" font-size="15" font-weight="600">D9  (GPIO20)</text>
+    <text x="966" y="333" font-size="11.5" fill="#57606a">input, pull-up</text>
+    <text x="966" y="475" font-size="15" font-weight="600">D8  (GPIO19)</text>
+    <text x="966" y="493" font-size="11.5" fill="#57606a">output, 500 ms pulse</text>
+    <text x="966" y="595" font-size="15" font-weight="600">GND</text>
+  </g>
+
+  <!-- wires, intercom side -->
+  <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#cf222e">
+      <path d="M256,150 H310 M400,150 H525"/>
+      <path d="M256,310 H310 M400,310 H452 A8,8 0 0 1 468,310 H525"/>
+      <path d="M256,470 H452 A8,8 0 0 1 468,470 H525"/>
+    </g>
+    <g stroke="#0969da">
+      <path d="M525,210 H460 V590 H256"/>
+      <path d="M525,370 H460"/>
+      <path d="M525,530 H460"/>
+    </g>
+    <!-- wires, ESP side -->
+    <path d="M675,150 H944" stroke="#1a7f37"/>
+    <path d="M675,310 H732 A8,8 0 0 1 748,310 H944" stroke="#e16f24"/>
+    <path d="M675,470 H732 A8,8 0 0 1 748,470 H800 M890,470 H944" stroke="#7d4e00"/>
+    <g stroke="#8250df">
+      <path d="M675,210 H740 V590 H944"/>
+      <path d="M675,370 H740"/>
+      <path d="M675,530 H740"/>
+    </g>
+  </g>
+  <g fill="#0969da">
+    <circle cx="460" cy="370" r="5"/>
+    <circle cx="460" cy="530" r="5"/>
+  </g>
+  <g fill="#8250df">
+    <circle cx="740" cy="370" r="5"/>
+    <circle cx="740" cy="530" r="5"/>
+  </g>
+
+  <!-- ground rail names -->
+  <text x="355" y="612" text-anchor="middle" font-size="13" font-weight="600" fill="#0969da">Ritto GND</text>
+  <text x="845" y="612" text-anchor="middle" font-size="13" font-weight="600" fill="#8250df">XIAO GND</text>
+
+  <!-- resistors -->
+  <g fill="#ffffff" stroke="#24292f" stroke-width="1.8">
+    <rect x="310" y="139" width="90" height="22"/>
+    <rect x="310" y="299" width="90" height="22"/>
+    <rect x="800" y="459" width="90" height="22"/>
+  </g>
+  <g text-anchor="middle" font-size="13.5" fill="#24292f">
+    <text x="355" y="130"><tspan font-weight="600">R1</tspan>  470 Ω</text>
+    <text x="355" y="290"><tspan font-weight="600">R2</tspan>  470 Ω</text>
+    <text x="845" y="450"><tspan font-weight="600">R3</tspan>  220 Ω</text>
+  </g>
+
+  <!-- optocoupler bodies -->
+  <g fill="#ffffff" stroke="#24292f" stroke-width="1.8">
+    <rect x="525" y="120" width="150" height="120" rx="6"/>
+    <rect x="525" y="280" width="150" height="120" rx="6"/>
+    <rect x="525" y="440" width="150" height="120" rx="6"/>
+  </g>
+  <!-- the barrier runs through the optocouplers: redraw it on top of the bodies -->
+  <g stroke="#8c959f" stroke-width="1.5" stroke-dasharray="7 6">
+    <line x1="600" y1="122" x2="600" y2="238"/>
+    <line x1="600" y1="282" x2="600" y2="398"/>
+    <line x1="600" y1="442" x2="600" y2="558"/>
+  </g>
+
+  <!-- OK1: LED on the intercom side, transistor on the ESP side -->
+  <g stroke="#24292f" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M525,150 H565 V168 M565,190 V210 H525"/>
+    <polygon points="553,168 577,168 565,190" fill="#24292f"/>
+    <line x1="553" y1="190" x2="577" y2="190"/>
+    <line x1="632" y1="162" x2="632" y2="198" stroke-width="4"/>
+    <path d="M632,172 L654,150 H675 M632,188 L654,210 H675"/>
+    <polygon points="650,206 640.8,202.4 646.4,196.8" fill="#24292f" stroke-width="1"/>
+  </g>
+  <g stroke="#9a6700" stroke-width="1.6" marker-end="url(#light)">
+    <line x1="584" y1="170" x2="612" y2="176"/>
+    <line x1="584" y1="184" x2="612" y2="190"/>
+  </g>
+
+  <!-- OK2: same orientation as OK1 -->
+  <g stroke="#24292f" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M525,310 H565 V328 M565,350 V370 H525"/>
+    <polygon points="553,328 577,328 565,350" fill="#24292f"/>
+    <line x1="553" y1="350" x2="577" y2="350"/>
+    <line x1="632" y1="322" x2="632" y2="358" stroke-width="4"/>
+    <path d="M632,332 L654,310 H675 M632,348 L654,370 H675"/>
+    <polygon points="650,366 640.8,362.4 646.4,356.8" fill="#24292f" stroke-width="1"/>
+  </g>
+  <g stroke="#9a6700" stroke-width="1.6" marker-end="url(#light)">
+    <line x1="584" y1="330" x2="612" y2="336"/>
+    <line x1="584" y1="344" x2="612" y2="350"/>
+  </g>
+
+  <!-- OK3: turned around, LED on the ESP side, transistor on the intercom side -->
+  <g stroke="#24292f" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M675,470 H635 V488 M635,510 V530 H675"/>
+    <polygon points="623,488 647,488 635,510" fill="#24292f"/>
+    <line x1="623" y1="510" x2="647" y2="510"/>
+    <line x1="568" y1="482" x2="568" y2="518" stroke-width="4"/>
+    <path d="M568,492 L546,470 H525 M568,508 L546,530 H525"/>
+    <polygon points="550,526 559.2,522.4 553.6,516.8" fill="#24292f" stroke-width="1"/>
+  </g>
+  <g stroke="#9a6700" stroke-width="1.6" marker-end="url(#light)">
+    <line x1="616" y1="490" x2="588" y2="496"/>
+    <line x1="616" y1="504" x2="588" y2="510"/>
+  </g>
+
+  <!-- optocoupler names -->
+  <g font-size="13.5" fill="#24292f" text-anchor="end">
+    <text x="590" y="110"><tspan font-weight="600">OK1</tspan>  PC817</text>
+    <text x="590" y="270"><tspan font-weight="600">OK2</tspan>  PC817</text>
+    <text x="590" y="430"><tspan font-weight="600">OK3</tspan>  PC817</text>
+  </g>
+
+  <!-- PC817 pin numbers: 1 anode, 2 cathode, 3 emitter, 4 collector -->
+  <g font-size="11" fill="#57606a">
+    <g text-anchor="end">
+      <text x="519" y="143">1</text>
+      <text x="519" y="203">2</text>
+      <text x="519" y="303">1</text>
+      <text x="519" y="363">2</text>
+      <text x="519" y="463">4</text>
+      <text x="519" y="523">3</text>
+    </g>
+    <text x="681" y="143">4</text>
+    <text x="681" y="203">3</text>
+    <text x="681" y="303">4</text>
+    <text x="681" y="363">3</text>
+    <text x="681" y="463">1</text>
+    <text x="681" y="523">2</text>
+  </g>
+
+  <!-- caption -->
+  <line x1="30" y1="660" x2="1170" y2="660" stroke="#d0d7de"/>
+  <text x="600" y="685" text-anchor="middle" font-size="13.5" fill="#24292f">Wire colours match the annotated perfboard photo. Small numbers are the PC817 pins (1 anode, 2 cathode, 3 emitter, 4 collector).</text>
+  <text x="600" y="708" text-anchor="middle" font-size="13.5" font-weight="600" fill="#24292f">Ritto GND and XIAO GND are never connected. Only the light inside the optocouplers crosses the barrier.</text>
+</svg>

@@ -7,22 +7,25 @@
   <line x1="380" y1="25" x2="380" y2="300" stroke="#d0d7de" stroke-dasharray="4 4"/>
 
   <!-- KLINGEL row -->
-  <text x="70" y="82" font-size="13" font-weight="600" fill="#1f6feb">KLINGEL (terminal 2) — 5V pulse on any ring</text>
+  <text x="70" y="82" font-size="13" font-weight="600" fill="#1f6feb">KLINGEL (pad 2) — 5V pulse on any ring</text>
   <text x="42" y="99" font-size="11" fill="#57606a">5V</text>
   <text x="42" y="144" font-size="11" fill="#57606a">0V</text>
   <!-- street klingel pulse -->
   <polyline points="70,140 180,140 180,95 240,95 240,140 350,140" fill="none" stroke="#1f6feb" stroke-width="2.5"/>
   <!-- apartment klingel pulse -->
-  <polyline points="410,140 520,140 520,95 580,95 580,140 690,140" fill="none" stroke="#1f6feb" stroke-width="2.5"/>
+  <polyline points="410,140 622,140 622,95 682,95 682,140 690,140" fill="none" stroke="#1f6feb" stroke-width="2.5"/>
+  <!-- the chime pulse follows the start of the press by a fixed delay -->
+  <path d="M430,178 V190 M430,184 H622 M622,178 V190" fill="none" stroke="#57606a" stroke-width="1.2"/>
+  <text x="526" y="177" text-anchor="middle" font-size="11" fill="#57606a">about 1.6 s</text>
 
   <!-- ETAGE row -->
-  <text x="70" y="222" font-size="13" font-weight="600" fill="#bf8700">ETAGE (terminal 4) — apartment line, idles at 5V</text>
+  <text x="70" y="222" font-size="13" font-weight="600" fill="#bf8700">ETAGE (pad 4) — apartment line, idles at 5V</text>
   <text x="42" y="239" font-size="11" fill="#57606a">5V</text>
   <text x="42" y="284" font-size="11" fill="#57606a">0V</text>
   <!-- street etage: stays high -->
   <polyline points="70,235 350,235" fill="none" stroke="#bf8700" stroke-width="2.5"/>
   <!-- apartment etage: pulled to ground during press -->
-  <polyline points="410,235 480,235 480,280 580,280 580,235 690,235" fill="none" stroke="#bf8700" stroke-width="2.5"/>
+  <polyline points="410,235 430,235 430,280 470,280 470,235 690,235" fill="none" stroke="#bf8700" stroke-width="2.5"/>
 
   <!-- caption -->
   <line x1="30" y1="312" x2="730" y2="312" stroke="#d0d7de"/>
