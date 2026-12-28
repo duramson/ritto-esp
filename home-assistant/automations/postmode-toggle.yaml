@@ -4,7 +4,7 @@
 #   /postmode      show status
 #
 # Replace <TELEGRAM_CONFIG_ENTRY_ID> before use.
-alias: Telegram: toggle post mode
+alias: "Telegram: toggle post mode"
 description: Switches post mode via Telegram command and confirms the status.
 mode: queued
 max: 5

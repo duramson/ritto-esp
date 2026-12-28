@@ -3,7 +3,12 @@
 Example automations that build on the entities exposed by the ESPHome node.
 They are translated to English and have all secrets replaced by placeholders
 (`<...>`). Import them through the GUI (three-dot menu > Edit in YAML) or paste
-them into `automations.yaml`, then fill in your own values.
+them into `automations.yaml`, then fill in your own values. In `automations.yaml`
+every automation is one list entry, so put `- ` in front of its first line and
+indent the rest by two spaces.
+
+All four expect the Telegram bot integration to be set up, with your chat id among
+the allowed ones.
 
 ## Entities provided by the ESPHome node
 
