@@ -163,7 +163,7 @@ GND. The drawn lines use the same colours as the schematic. OK3, the left one of
 the three optocouplers, sits turned by 180° compared to the other two, because its
 LED faces the XIAO and its transistor the intercom.
 
-![Perfboard, component side with labelled terminals](images/hardware/pcb-front.png)
+![Perfboard, component side with labelled terminals](images/hardware/pcb-front.jpg)
 
 ![Perfboard, solder side](images/hardware/pcb-back.jpg)
 
