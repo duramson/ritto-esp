@@ -1,5 +1,5 @@
 # Opens the main door when the inline "open door" button in Telegram is pressed.
-alias: Telegram: open-door button pressed
+alias: "Telegram: open-door button pressed"
 description: Opens the main door on the /open_door callback.
 mode: single
 triggers:
@@ -16,4 +16,3 @@ actions:
     data:
       callback_query_id: "{{ trigger.event.data.id }}"
       message: "Door is buzzing! 🟢"
-      parse_mode: plain_text

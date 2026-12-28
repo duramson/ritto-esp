@@ -41,7 +41,7 @@ actions:
             entity_id: input_boolean.postmodus
             state: "on"
         sequence:
-          - alias: Post mode: wait 3 s, then open the main door locally
+          - alias: "Post mode: wait 3 s, then open the main door locally"
             delay: "00:00:03"
           - action: button.press
             target:
@@ -57,7 +57,7 @@ actions:
               telegram_msg: "🔔 Someone rang the main door!"
               telegram_keyboard:
                 - "🔑 Open door:/open_door"
-  - alias: Retry loop: max 3 attempts, stop on success
+  - alias: "Retry loop: max 3 attempts, stop on success"
     repeat:
       sequence:
         - alias: Send Telegram (continue_on_error swallows timeouts)
