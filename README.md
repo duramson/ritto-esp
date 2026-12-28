@@ -193,10 +193,12 @@ small breadboard would do the same job.
 ## Flashing the firmware
 
 The full config is [`esphome/ritto-intercom.yaml`](esphome/ritto-intercom.yaml).
-Wi-Fi credentials live outside it, so copy the example secrets file first:
+Wi-Fi credentials and the API encryption key live outside it, so copy the example
+secrets file first:
 
 ```bash
 cp esphome/secrets.yaml.example esphome/secrets.yaml
+openssl rand -base64 32                     # paste as api_encryption_key
 # edit esphome/secrets.yaml
 
 esphome run esphome/ritto-intercom.yaml     # build, flash over USB (OTA afterwards)
@@ -205,6 +207,10 @@ esphome logs esphome/ritto-intercom.yaml    # stream logs
 
 The config switches the XIAO to its external antenna on boot; drop that block if
 you use the internal one.
+
+The key is not an optional extra. Without it, anything on your Wi-Fi could press
+"Open Door" or flash its own firmware onto the node. The same key protects OTA
+updates, and Home Assistant asks for it once when you add the device.
 
 ## Living with it
 

@@ -1,6 +1,7 @@
 esphome:
   name: ritto-intercom
   friendly_name: "Ritto Intercom"
+  min_version: "2026.9.1"  # encrypted OTA; the version this config was checked with
   on_boot:
     # Switch the XIAO ESP32-C6 to its external antenna.
     # Remove this block when using the internal antenna.
@@ -25,9 +26,15 @@ esp32:
   variant: esp32c6
 
 logger:
+
+# Whoever can talk to this node can open the street door, so the API is
+# encrypted and OTA updates require the same key. See secrets.yaml.example.
 api:
+  encryption:
+    key: !secret api_encryption_key
 ota:
   - platform: esphome
+    encryption:
 
 wifi:
   ssid: !secret wifi_ssid
@@ -51,7 +58,7 @@ binary_sensor:
       number: D9
       mode:
         input: true
-        pullup: true  # pin is pulled high when released
+        pullup: true  # HIGH while the bell is pressed, see README
     id: apartment_raw
     internal: true
     filters:
@@ -64,14 +71,9 @@ binary_sensor:
       - binary_sensor.template.publish:
           id: doorbell_apartment
           state: ON
-      # Hold long enough for the Ritto tone to finish.
-      - delay: 4s
-      - binary_sensor.template.publish:
-          id: doorbell_apartment
-          state: OFF
-      - globals.set:
-          id: block_main_door_signal
-          value: 'false'
+      # Runs as a restarting script so that a second press extends the block
+      # instead of the first press lifting it too early.
+      - script.execute: release_block
 
   # Main-door bell (KLINGEL, terminal -> D10).
   - platform: gpio
@@ -80,7 +82,7 @@ binary_sensor:
       mode:
         input: true
         pullup: true
-      inverted: true  # signal is pulled to GND on ring
+      inverted: true  # the optocoupler pulls the pin to GND on a ring
     id: main_door_raw
     internal: true
     filters:
@@ -110,8 +112,22 @@ binary_sensor:
     id: doorbell_main
     icon: "mdi:doorbell"
 
+script:
+  # Lifts the block once the Ritto tone has finished. A new apartment ring
+  # restarts the wait.
+  - id: release_block
+    mode: restart
+    then:
+      - delay: 4s
+      - binary_sensor.template.publish:
+          id: doorbell_apartment
+          state: OFF
+      - globals.set:
+          id: block_main_door_signal
+          value: 'false'
+
 switch:
-  # Door opener relay (TÜR, D8 -> output optocoupler). Internal: driven
+  # Door opener (TÜR, D8 -> output optocoupler). Internal: driven
   # only by the button below, never toggled directly from HA.
   - platform: gpio
     pin: D8
